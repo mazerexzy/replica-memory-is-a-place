@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>
+    window.ALIEN_PRELOADER = {
+      text: 'created by alien',
+      bg: '#F1F0EB',
+      ink: '#080808',
+      speed: 0.76,
+      hold: 500,
+      zoomSite: true,
+      deferStart: true
+    };
+  </script>
+  <script src="%BASE_URL%alien-preloader.js"></script>
+  <title>MAISON MARGIELA REPLICA — Memory Is A Place</title>
+  <meta
+    name="description"
+    content="Maison Margiela Replica — Memory Is A Place. An interactive 3D fragrance installation exploring scents as architectural spaces and moments."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080808'/%3E%3Crect x='9' y='9' width='46' height='46' fill='none' stroke='%23F1F0EB' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23F1F0EB'%3ER%3C/text%3E%3C/svg%3E"
+  />
+</head>
+<body class="is-loading">
+  <!-- Fullscreen WebGL 3D World -->
+  <canvas id="gl-canvas" aria-label="Maison Margiela Replica Interactive 3D Installation"></canvas>
+
+  <!-- Full-Site Asset Preloader (loads all 5 worlds, textures, shaders & portraits before Alien intro) -->
+  <div id="preloader" class="preloader" aria-live="polite">
+    <div class="preloader__inner">
+      <div class="preloader__mark">
+        <span class="mono-tag">MAISON MARGIELA</span>
+        <span class="preloader__title">REPLICA</span>
+      </div>
+      <div class="preloader__bar-wrap">
+        <div class="preloader__bar" id="preloader-bar"></div>
+      </div>
+      <div class="preloader__meta">
+        <span class="mono-tag" id="preloader-status">INITIALIZING ARCHIVE</span>
+        <span class="mono-tag" id="preloader-pct">00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimalist Fixed Navigation -->
+  <header class="nav-header" id="nav-header">
+    <button class="brand-lockup" id="brand-home" type="button" aria-label="Return to Memory Room">
+      <span class="brand-lockup__house">MAISON MARGIELA</span>
+      <span class="brand-lockup__line">REPLICA</span>
+    </button>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <button class="nav-link is-active" type="button" data-nav="experience">
+        <span>THE MEMORIES</span>
+      </button>
+      <button class="nav-link" type="button" data-nav="collection">
+        <span>COLLECTION</span>
+      </button>
+      <button class="nav-link" type="button" data-nav="about">
+        <span>ABOUT</span>
+      </button>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="nav-sound" id="sound-toggle" type="button" aria-label="Toggle atmospheric audio" aria-pressed="false">
+        <span class="sound-bars" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span class="nav-sound__label" id="sound-label">SOUND OFF</span>
+      </button>
+
+      <button class="nav-bag" id="bag-toggle" type="button" aria-label="Open shopping bag">
+        <span>BAG (<span id="bag-count">0</span>)</span>
+      </button>
+
+      <button class="nav-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Nav Overlay -->
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav__inner">
+      <button class="mobile-nav__link" type="button" data-nav="experience">THE MEMORIES</button>
+      <button class="mobile-nav__link" type="button" data-nav="collection">COLLECTION</button>
+      <button class="mobile-nav__link" type="button" data-nav="about">ABOUT</button>
+      <div class="mobile-nav__foot mono-tag">MEMORY IS A PLACE · ARCHIVE</div>
+    </div>
+  </div>
+
+  <!-- Stage 1: Memory Room Hero Overlay -->
+  <section class="hero-stage" id="hero-stage" aria-label="The Memory Room">
+    <div class="hero-stage__left">
+      <div class="hero-eyebrow">
+        <span class="mono-tag">MAISON MARGIELA</span>
+        <span class="hero-eyebrow__sep" aria-hidden="true"></span>
+        <span class="mono-tag">REPLICA</span>
+      </div>
+
+      <h1 class="hero-headline">
+        <span class="hero-line"><span>MEMORY IS</span></span>
+        <span class="hero-line"><span><em>A PLACE.</em></span></span>
+      </h1>
+
+      <p class="hero-subtitle">Scents that bring moments back to life.</p>
+
+      <div class="hero-cta-row">
+        <button class="editorial-btn" id="enter-memory-btn" type="button" data-magnetic>
+          <span class="editorial-btn__text">ENTER THE MEMORY</span>
+          <span class="editorial-btn__arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-stage__meta">
+      <div class="hero-coord">
+        <span class="mono-tag">ROOM 00 / ARCHIVE</span>
+        <span class="mono-tag">48.8566° N · PARIS</span>
+      </div>
+      <div class="hero-hint">
+        <span class="mono-tag">CLICK BOTTLE TO INSPECT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Experience HUD (4 Worlds, Reveal Mode, Collection, About, Bag Drawer mounted by UI modules) -->
+  <div id="world-hud-root"></div>
+  <div id="reveal-hud-root"></div>
+  <div id="overlay-views-root"></div>
+  <div id="bag-drawer-root"></div>
+
+  <!-- Minimal Precision Desktop Cursor -->
+  <div class="cursor" id="custom-cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <!-- Graceful WebGL Fallback -->
+  <div class="webgl-fallback" id="webgl-fallback" hidden>
+    <div class="webgl-fallback__box">
+      <span class="mono-tag">MAISON MARGIELA · REPLICA</span>
+      <h1>Memory Is A Place.</h1>
+      <p>WebGL graphics acceleration is unavailable in this browser. Please enable hardware acceleration to explore the 3D installation.</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

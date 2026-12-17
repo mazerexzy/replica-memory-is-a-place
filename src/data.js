@@ -1,0 +1,62 @@
+// Provenance / period follow the real Replica labels. Descriptions are our own copy.
+
+export const NEUTRAL = {
+  name: 'Replica',
+  place: 'Various places',
+  year: 'Various periods',
+  description: 'Familiar scents and moments',
+  style: 'Unisex fragrance',
+  glow: '#5d5852',
+  juice: '#ffffff',
+};
+
+export const FRAGRANCES = [
+  {
+    no: '01',
+    name: 'Jazz Club',
+    place: 'Brooklyn',
+    year: '2013',
+    description: 'Rum, tobacco and vanilla',
+    style: 'Male fragrance',
+    line: 'A low-lit club, a slow saxophone, a glass of rum on the bar.',
+    notes: ['Pink pepper, neroli, lemon', 'Rum, clary sage', 'Tobacco leaf, vanilla'],
+    glow: '#7d5128',
+    juice: '#f3d3a0',
+  },
+  {
+    no: '02',
+    name: 'By the Fireplace',
+    place: 'Chamonix',
+    year: '1971',
+    description: 'Chestnuts and wood smoke',
+    style: 'Unisex fragrance',
+    line: 'Snow outside after a day of skiing. Chestnuts roasting by the fire.',
+    notes: ['Clove, pink pepper, orange blossom', 'Chestnut, guaiac wood', 'Vanilla, cashmeran'],
+    glow: '#7f3a1f',
+    juice: '#f2c3a6',
+  },
+  {
+    no: '03',
+    name: 'Lazy Sunday Morning',
+    place: 'Florence',
+    year: '2003',
+    description: 'Soft skin and bed linen',
+    style: 'Female fragrance',
+    line: 'Sun through linen curtains, and nowhere to be.',
+    notes: ['Lily of the valley, pear', 'Iris, rose, orange blossom', 'White musk, patchouli'],
+    glow: '#8f8778',
+    juice: '#fbf3e8',
+  },
+  {
+    no: '04',
+    name: 'Bubble Bath',
+    place: 'Beverly Hills',
+    year: '2005',
+    description: 'Soap bubbles and coconut milk',
+    style: 'Unisex fragrance',
+    line: 'Warm water, rising foam, the lights turned low.',
+    notes: ['Soap bubbles, bergamot, pink pepper', 'Lavender, rose, jasmine', 'Coconut milk, white musk'],
+    glow: '#456f78',
+    juice: '#e2f2f5',
+  },
+];
